@@ -3,7 +3,7 @@ import utils.convertList
 plugins {
     id("com.ryderbelserion.feather.core")
 
-    id("java-plugin") apply false
+    id("shadow-plugin") apply false
 }
 
 val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")

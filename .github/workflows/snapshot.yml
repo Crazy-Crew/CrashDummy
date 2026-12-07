@@ -11,7 +11,6 @@ on:
 
       - 'changelog.md'
       - 'README.md'
-      - 'notes.md'
       - 'LICENSE'
 
       - '.gitignore'
@@ -22,41 +21,16 @@ on:
     branches:
       - main
 
-env:
-  previous_commit: ${{ github.event.before }}
-  commit_msg: ${{ github.event.head_commit.message }}
-  commit_id: ${{ github.sha }}
-  version_status: beta
-  is_webhook_enabled: ${{ vars.IS_WEBHOOK_ENABLED }}
-
 jobs:
   build:
-    runs-on: ubuntu-latest
+    if: github.repository_owner == 'Crazy-Crew'
 
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
+    uses: Crazy-Crew/.github/.github/workflows/build.yml@main
 
-      - uses: actions/setup-java@v6
-        with:
-          distribution: corretto
-          java-version: 25
+    with:
+      status: "beta"
 
-      # Publish task runs build
-      - name: Publish to Modrinth
-        run: gradle modrinth --stacktrace
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-
-      - name: Notify Successful Build
-        if: success()
-        run: gradle release-build --stacktrace
-        env:
-          BUILD_WEBHOOK: ${{ secrets.DEBUG_WEBHOOK }}
-
-      - name: Notify Failed Build
-        if: failure()
-        run: gradle failed-build --stacktrace
-        env:
-          BUILD_WEBHOOK: ${{ secrets.DEBUG_WEBHOOK }}
+    secrets:
+      webhook: ${{ secrets.CC_WEBHOOK }}
+      modrinth_token: ${{ secrets.MODRINTH_TOKEN }}
+      hangar_token: ${{ secrets.HANGAR_KEY }}

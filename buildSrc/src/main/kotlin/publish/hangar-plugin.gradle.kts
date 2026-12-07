@@ -1,3 +1,6 @@
+@file:Suppress("PackageDirectoryMismatch")
+
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import io.papermc.hangarpublishplugin.model.Platforms
 import org.gradle.kotlin.dsl.support.uppercaseFirstChar
 
@@ -19,16 +22,13 @@ hangarPublish {
 
         channel.set(rootProject.ext.get("release_type").toString().uppercaseFirstChar())
 
-        pages.resourcePage(rootProject.file("README.md").readText(Charsets.UTF_8))
-
         platforms {
             register(Platforms.PAPER) {
-                jar.set(tasks.named<Jar>("jar").flatMap { it.archiveFile })
+                jar.set(tasks.named<ShadowJar>("shadowJar").flatMap { it.archiveFile })
 
                 platformVersions.set(rootProject.property("project_versions").toString().split(",").map { it.trim() })
 
                 dependencies {
-                    // placeholder plugins
                     hangar("PlaceholderAPI") {
                         required = false
                     }

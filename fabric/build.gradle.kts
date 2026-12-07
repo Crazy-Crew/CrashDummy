@@ -1,7 +1,13 @@
 plugins {
     alias(libs.plugins.fabric.loom)
 
-    `java-plugin`
+    `shadow-plugin`
+}
+
+configurations {
+    resolvable("shade") {
+        extendsFrom(shadow)
+    }
 }
 
 repositories {
@@ -9,8 +15,14 @@ repositories {
 }
 
 dependencies {
-    minecraft(libs.minecraft)
-
     compileOnly(libs.fabric.loader)
     compileOnly(libs.fabric.api)
+
+    minecraft(libs.minecraft)
+}
+
+tasks {
+    shadowJar {
+        configurations.set(emptyList())
+    }
 }

@@ -1,5 +1,6 @@
 package com.ryderbelserion.gradle.fabric;
 
+import com.ryderbelserion.gradle.core.CoreInstance;
 import net.fabricmc.api.DedicatedServerModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,5 +16,7 @@ public class GradleTemplate implements DedicatedServerModInitializer {
     @Override
     public void onInitializeServer() {
         this.logger.info("Initializing GradleTemplate...");
+
+        CoreInstance.log();
     }
 }

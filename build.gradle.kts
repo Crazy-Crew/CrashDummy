@@ -2,6 +2,9 @@ import utils.convertList
 import utils.updateMarkdown
 
 plugins {
+    id("xyz.jpenilla.run-velocity")
+    id("xyz.jpenilla.run-paper")
+
     id("curseforge-plugin")
     id("modrinth-plugin")
     id("hangar-plugin")
@@ -20,7 +23,7 @@ tasks {
             dependsOn(project.tasks.build)
         }
 
-        val files = subprojects.filter { it.name != "common" && it.name != "api" }.mapNotNull {
+        val files = subprojects.mapNotNull {
             val file = it.tasks.shadowJar.get().archiveFile
 
             if (file.isPresent) {
@@ -41,6 +44,29 @@ tasks {
                 }
             }
         }
+    }
+
+    runPaper.folia.registerTask()
+
+    runServer {
+        jvmArgs("-Dnet.kyori.ansi.colorLevel=truecolor")
+        jvmArgs("-Dcom.mojang.eula.agree=true")
+
+        defaultCharacterEncoding = Charsets.UTF_8.name()
+
+        minecraftVersion(libs.versions.minecraft.get())
+
+        pluginJars.setFrom(rootProject.tasks.shadowJar)
+
+        runDirectory(rootDir.resolve("run").resolve("paper"))
+    }
+
+    runVelocity {
+        velocityVersion(libs.versions.velocity.get())
+
+        pluginJars.setFrom(rootProject.tasks.shadowJar)
+
+        runDirectory(rootDir.resolve("run").resolve("velocity"))
     }
 }
 

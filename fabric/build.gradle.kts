@@ -4,6 +4,8 @@ plugins {
     `shadow-plugin`
 }
 
+project.group = "${rootProject.group}.fabric"
+
 configurations {
     resolvable("shade") {
         extendsFrom(shadow)
@@ -15,6 +17,8 @@ repositories {
 }
 
 dependencies {
+    compileOnly(project(":core"))
+
     compileOnly(libs.fabric.loader)
     compileOnly(libs.fabric.api)
 

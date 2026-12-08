@@ -3,3 +3,7 @@ plugins {
 }
 
 project.group = "${rootProject.group}.paper"
+
+dependencies {
+    compileOnly(project(":core"))
+}

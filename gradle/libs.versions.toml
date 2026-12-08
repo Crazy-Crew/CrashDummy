@@ -9,8 +9,12 @@ paper = "26.3.build.+" # https://github.com/PaperMC/Paper
 ## Minecraft API
 minecraft = "26.3" # https://minecraft.net
 
-## Other API
+## Ryder's API
 fusion = "4.75.0" # https://github.com/ryderbelserion/Fusion
+laser = "1.8.0" # https://github.com/ryderbelserion/Laser
+
+## Configurate API
+configurate = "4.6.0" # https://github.com/ryderbelserion/Configurate
 
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
@@ -65,6 +69,9 @@ fusion-paper = { module = "com.ryderbelserion.fusion:fusion-paper", version.ref 
 fusion-kyori = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
 fusion-core = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
 
+# https://github.com/ryderbelserion/Fusion
+laser-core = { module = "com.ryderbelserion.laser:laser-core", version.ref = "laser" }
+
 # https://fabricmc.net/develop/
 fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fabric-api" }
 fabric-loader = { group = "net.fabricmc", name = "fabric-loader", version.ref = "fabric-loader" }
@@ -81,6 +88,9 @@ kyori-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
 bstats-velocity = { module = "org.bstats:bstats-velocity", version.ref = "bstats" }
 bstats-hytale = { module = "org.bstats:bstats-hytale", version.ref = "bstats" }
 bstats-paper = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
+
+# https://github.com/ryderbelserion/Configurate
+configurate-yaml = { group = "org.spongepowered", name = "configurate-yaml-api", version.ref = "configurate" }
 
 # https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
 velocity = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }

@@ -1,8 +1,10 @@
 package com.ryderbelserion.gradle.discord;
 
+import com.ryderbelserion.gradle.files.FileInstance;
+
 public class CrashDummy {
 
     public static void log() {
-        System.out.println("This is a test!");
+        FileInstance.log();
     }
 }

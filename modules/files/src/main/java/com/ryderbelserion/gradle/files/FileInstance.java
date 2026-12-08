@@ -1,10 +1,11 @@
 package com.ryderbelserion.gradle.files;
 
-import com.ryderbelserion.gradle.watcher.internal.configurate.configurate.CommentedConfigurationNode;
+import com.ryderbelserion.fusion.api.FusionProvider;
+import com.ryderbelserion.fusion.api.enums.Level;
 
 public class FileInstance {
 
     public static void log() {
-        final CommentedConfigurationNode node = null;
+        FusionProvider.api().log(true, Level.warn, "<green>Files module is enabled!");
     }
 }

@@ -1,13 +1,14 @@
 package com.ryderbelserion.gradle.api;
 
+import com.ryderbelserion.fusion.api.FusionProvider;
+import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.gradle.discord.CrashDummy;
-import org.spongepowered.configurate.CommentedConfigurationNode;
 
 public class ApiInstance {
 
     public static void log() {
         CrashDummy.log();
 
-        final CommentedConfigurationNode node = null;
+        FusionProvider.api().log(true, Level.warn, "<green>Api Module is ready!");
     }
 }

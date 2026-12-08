@@ -5,5 +5,5 @@ plugins {
 project.group = "${rootProject.group}.files"
 
 dependencies {
-    implementation(project(":crashdummy-watcher"))
+    api(project(":crashdummy-watcher"))
 }
